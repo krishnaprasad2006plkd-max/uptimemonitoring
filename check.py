@@ -12,7 +12,16 @@ def check_website(url):
 
     try:
         start_time = time.perf_counter()
-        response = requests.get(url, timeout=5)
+        
+        headers = {
+    "User-Agent": "UptimeWatch/1.0 (Python Website Monitor)"
+}
+        response = response = requests.get(
+    url,
+    headers=headers,
+    timeout=5
+    )
+
         end_time = time.perf_counter()
         response_time=(end_time - start_time) * 1000
         status_code = response.status_code
