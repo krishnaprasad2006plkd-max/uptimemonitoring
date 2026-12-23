@@ -1,4 +1,3 @@
-UptimeWatch – Week 1 DevOps Internship Project
 
 # UptimeWatch – Website Uptime Monitor
 
@@ -6,18 +5,25 @@ UptimeWatch – Week 1 DevOps Internship Project
 
 UptimeWatch is a Python-based website monitoring tool that checks the availability of multiple websites, retrieves HTTP status codes, and measures response times.
 
+The project was developed as part of a DevOps internship, progressing from a Python-based monitoring script to a Dockerized application with persistent monitoring history.
+
 ## Features
 
 - Checks multiple websites from a configuration file.
 - Measures HTTP response time in milliseconds.
 - Identifies UP and DOWN websites.
 - Handles connection errors and timeouts.
-- Returns appropriate process exit codes.
+- Supports configurable timeout values through environment variables.
+- Saves monitoring results in JSON format.
+- Maintains persistent monitoring history.
+- Runs inside a Docker container.
 
 ## Technologies Used
 
 - Python
 - Requests
+- Docker
+- JSON
 - Git
 - GitHub
 
@@ -42,22 +48,11 @@ Add website URLs to `sites.txt`, one URL per line.
 
 ## Usage
 
+Run the monitoring script:
+
 ```bash
 python check.py
 ```
-
-## Exit Codes
-
-- `0` – All websites are UP.
-- `1` – At least one website is DOWN.
-
-## Author
-
-Krishnaprasad
-
-## Project
-
-UptimeWatch – Week 2 DevOps Internship Project
 
 ## Docker Deployment
 
@@ -75,7 +70,7 @@ docker run --rm uptimewatch
 
 ### Run with persistent storage
 
-**Windows PowerShell:**
+Windows PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path results
@@ -89,7 +84,7 @@ docker run --rm -v "${PWD}/results:/app/results" uptimewatch
 docker run --rm -e TIMEOUT=2 -v "${PWD}/results:/app/results" uptimewatch
 ```
 
-### Persistent Results
+## Persistent Results
 
 Monitoring results are stored in:
 
@@ -97,12 +92,39 @@ Monitoring results are stored in:
 results/history.json
 ```
 
-Each execution appends new website monitoring records, including timestamps, HTTP status codes, website status and response times.
+Each execution appends new website monitoring records, including:
 
-### Technologies
+- Timestamp
+- Website URL
+- Website status
+- HTTP status code
+- Response time in milliseconds
 
-- Python
-- Requests
-- Docker
-- JSON
-- Git and GitHub
+The results directory is mounted as a Docker volume so monitoring history remains available on the host machine even after the container stops.
+
+## Exit Codes
+
+- `0` – All websites are UP.
+- `1` – At least one website is DOWN.
+
+## Project Progress
+
+### Week 1 – Python Website Uptime Monitor
+
+- Developed the Python monitoring script.
+- Implemented website availability checks.
+- Measured response times.
+- Handled connection errors and timeouts.
+- Used Git and GitHub for version control.
+
+### Week 2 – Dockerization and Persistent Storage
+
+- Created a Dockerfile.
+- Built a Docker image.
+- Configured environment variables.
+- Implemented JSON-based monitoring history.
+- Used Docker volume mounting for persistent storage.
+
+## Author
+
+Krishnaprasad
