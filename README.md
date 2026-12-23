@@ -1,3 +1,5 @@
+UptimeWatch – Week 1 DevOps Internship Project
+
 # UptimeWatch – Website Uptime Monitor
 
 ## Overview
@@ -55,4 +57,52 @@ Krishnaprasad
 
 ## Project
 
-UptimeWatch – Week 1 DevOps Internship Project
+UptimeWatch – Week 2 DevOps Internship Project
+
+## Docker Deployment
+
+### Build the Docker image
+
+```bash
+docker build -t uptimewatch .
+```
+
+### Run the container
+
+```bash
+docker run --rm uptimewatch
+```
+
+### Run with persistent storage
+
+**Windows PowerShell:**
+
+```powershell
+New-Item -ItemType Directory -Force -Path results
+
+docker run --rm -v "${PWD}/results:/app/results" uptimewatch
+```
+
+### Configure timeout
+
+```powershell
+docker run --rm -e TIMEOUT=2 -v "${PWD}/results:/app/results" uptimewatch
+```
+
+### Persistent Results
+
+Monitoring results are stored in:
+
+```text
+results/history.json
+```
+
+Each execution appends new website monitoring records, including timestamps, HTTP status codes, website status and response times.
+
+### Technologies
+
+- Python
+- Requests
+- Docker
+- JSON
+- Git and GitHub
