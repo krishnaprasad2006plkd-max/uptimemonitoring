@@ -11,7 +11,24 @@ from datetime import datetime, timezone
 
 # Configuration from environment variables
 
-TIMEOUT = float(os.getenv("TIMEOUT", "5"))
+def get_timeout():
+
+    timeout_value = os.getenv("TIMEOUT", "5")
+
+    try:
+        timeout = float(timeout_value)
+
+        if timeout <= 0:
+            raise ValueError
+
+        return timeout
+
+    except ValueError:
+        print("Error: TIMEOUT must be a positive number.")
+        sys.exit(1)
+
+
+TIMEOUT = get_timeout()
 
 SITES_FILE = Path(os.getenv("SITES_FILE", "sites.txt"))
 
