@@ -1,3 +1,4 @@
+[![UptimeWatch Tests](https://github.com/krishnaprasad2006plkd-max/uptimemonitoring/actions/workflows/test.yml/badge.svg)](https://github.com/krishnaprasad2006plkd-max/uptimemonitoring/actions/workflows/test.yml)
 
 # UptimeWatch – Website Uptime Monitor
 
