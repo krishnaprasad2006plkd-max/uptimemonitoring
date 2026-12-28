@@ -1,18 +1,16 @@
 
-import requests
-import time
-import sys
-import os
 import json
-
+import os
+import sys
+import time
+from datetime import datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
+import requests
 
 # Configuration from environment variables
 
 def get_timeout():
-
     timeout_value = os.getenv("TIMEOUT", "5")
 
     try:
@@ -40,7 +38,6 @@ RESULTS_FILE = Path(
 # Read websites from configuration file
 
 def read_sites():
-
     try:
         with open(SITES_FILE, "r") as file:
             return [
@@ -56,8 +53,7 @@ def read_sites():
 
 # Check individual website
 
-def check_website(url):
-
+def check_site(url):
     try:
         start_time = time.perf_counter()
 
@@ -81,19 +77,27 @@ def check_website(url):
 
         status = "DOWN" if status_code >= 400 else "UP"
 
-        return status, status_code, response_time
+        return {
+            "site": url,
+            "status": status,
+            "status_code": status_code,
+            "response_time_ms": response_time
+        }
 
     except requests.exceptions.RequestException as error:
-
         print(f"Request failed for {url}: {error}")
 
-        return "DOWN", None, None
+        return {
+            "site": url,
+            "status": "DOWN",
+            "status_code": None,
+            "response_time_ms": None
+        }
 
 
 # Load existing history
 
 def load_history():
-
     if not RESULTS_FILE.exists():
         return []
 
@@ -102,11 +106,11 @@ def load_history():
             history = json.load(file)
 
         if not isinstance(history, list):
-            raise ValueError("History must be a JSON list")
+            raise TypeError("History must be a JSON list")
 
         return history
 
-    except (json.JSONDecodeError, ValueError):
+    except (json.JSONDecodeError, TypeError):
 
         print("Warning: Results file is corrupted.")
         print("Creating a fresh history file.")
@@ -132,7 +136,6 @@ def load_history():
 # Save monitoring results
 
 def save_history(new_results):
-
     RESULTS_FILE.parent.mkdir(
         parents=True,
         exist_ok=True
@@ -149,11 +152,10 @@ def save_history(new_results):
 # Main application
 
 def main():
-
     sites = read_sites()
 
     if sites is None:
-        sys.exit(1)
+        return 1
 
     results = []
     down_count = 0
@@ -173,29 +175,28 @@ def main():
 
     for site in sites:
 
-        status, code, response_time = check_website(site)
+        result = check_site(site)
 
-        if status == "DOWN":
+        if result["status"] == "DOWN":
             down_count += 1
 
         time_display = (
-            f"{response_time} ms"
-            if response_time is not None
+            f"{result['response_time_ms']} ms"
+            if result["response_time_ms"] is not None
             else "N/A"
         )
 
         print(
-            f"{site:<35} {status:<10} "
-            f"{str(code or 'ERROR'):<10} {time_display}"
+            f"{site:<35} {result['status']:<10} "
+            f"{(result['status_code'] or 'ERROR')!s:<10} "
+            f"{time_display}"
         )
 
-        results.append({
-            "checked_at": checked_at,
-            "site": site,
-            "status": status,
-            "status_code": code,
-            "response_time_ms": response_time
-        })
+        result["checked_at"] = checked_at
+
+        results.append(result)
+
+    # Save results even if a website is DOWN
 
     save_history(results)
 
@@ -207,10 +208,10 @@ def main():
     print(f"\nHistory saved to: {RESULTS_FILE}")
 
     if down_count > 0:
-        sys.exit(1)
+        return 1
 
-    sys.exit(0)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
