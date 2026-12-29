@@ -208,5 +208,47 @@
         "status_code": null,
         "response_time_ms": null,
         "checked_at": "2026-12-29T13:15:56+00:00"
+    },
+    {
+        "site": "https://google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 182.77,
+        "checked_at": "2026-12-29T20:54:31+00:00"
+    },
+    {
+        "site": "https://github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 187.13,
+        "checked_at": "2026-12-29T20:54:31+00:00"
+    },
+    {
+        "site": "https://python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 145.03,
+        "checked_at": "2026-12-29T20:54:31+00:00"
+    },
+    {
+        "site": "https://example.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 74.49,
+        "checked_at": "2026-12-29T20:54:31+00:00"
+    },
+    {
+        "site": "https://www.youtube.com/",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 263.47,
+        "checked_at": "2026-12-29T20:54:31+00:00"
+    },
+    {
+        "site": "https://this-domain-should-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": null,
+        "response_time_ms": null,
+        "checked_at": "2026-12-29T20:54:31+00:00"
     }
 ]
